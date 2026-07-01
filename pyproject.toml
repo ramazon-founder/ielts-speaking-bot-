@@ -1,0 +1,86 @@
+[project]
+name = "speaking-checker"
+version = "0.1.0"
+description = "AI-Powered IELTS Speaking Evaluation Telegram Bot"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+readme = "README.md"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["apps", "services", "libs"]
+
+[tool.ruff.lint]
+select = [
+    "E",     # pycodestyle errors
+    "W",     # pycodestyle warnings
+    "F",     # pyflakes
+    "I",     # isort
+    "N",     # pep8-naming
+    "UP",    # pyupgrade
+    "B",     # flake8-bugbear
+    "A",     # flake8-builtins
+    "C4",    # flake8-comprehensions
+    "SIM",   # flake8-simplify
+    "TCH",   # flake8-type-checking
+    "RUF",   # ruff-specific
+    "S",     # flake8-bandit
+    "PTH",   # flake8-use-pathlib
+    "T20",   # flake8-print
+]
+ignore = [
+    "T201",   # allow print() in CLI tools
+    "S101",   # allow assert in tests
+    "B008",   # allow function calls in defaults (FastAPI Depends)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["libs", "apps", "services"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "T20"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = [
+    "pydub.*",
+    "python_jose.*",
+    "passlib.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-v --tb=short"
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "e2e: End-to-end tests",
+]
+
+[tool.coverage.run]
+source = ["apps", "services", "libs"]
+omit = ["tests/*", "*/__pycache__/*"]
+
+[tool.coverage.report]
+fail_under = 50
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.",
+]

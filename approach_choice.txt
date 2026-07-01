@@ -1,0 +1,3 @@
+Selected Approach: Modular by Assessment Dimension
+
+Rationale: This approach directly follows the requested structure in the prompt, ensuring all 30 specified sections are covered in the exact order requested. This makes verification straightforward and ensures no requested component is omitted. Each section will follow the required format: Purpose, Inputs, Outputs, Internal reasoning methodology, Decision logic, Confidence calculation, Failure scenarios, Recovery strategy, Evaluation metrics, Risks, Future improvements.

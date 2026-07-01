@@ -1,0 +1,69 @@
+# ── IELTS Speaking Coach — Render Blueprint ─────────────────────────────
+# One-click deploy: https://render.com/deploy?blueprint=YOUR_REPO_URL
+#
+# This deploys the bot on Render's FREE tier.
+# No credit card required.
+#
+# ── How it works ──────────────────────────────────────────────────────────
+# 1. Fork/push this repo to GitHub
+# 2. Go to https://dashboard.render.com/blueprints
+# 3. Connect your repo → Render auto-detects this file
+# 4. Set TELEGRAM_BOT_TOKEN and any other env vars
+# 5. Click "Apply" → done
+#
+# ── Free tier caveats ────────────────────────────────────────────────────
+# • Web service spins down after 15 min of inactivity (cold start ~1 min)
+# • PostgreSQL database expires after 30 days (use for testing only)
+# • 750 free hours/month (more than enough for a bot)
+# ──────────────────────────────────────────────────────────────────────────
+
+services:
+  # ── Bot Service ──────────────────────────────────────────────────────
+  - type: web
+    name: ielts-speaking-coach
+    runtime: python
+    repo: https://github.com/ramazon-founder/ielts-speaking-bot
+    plan: free
+    region: oregon  # or frankfurt, singapore, ohio
+
+    # Build & start commands
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn apps.bot_service.main:app --host 0.0.0.0 --port $PORT
+
+    # Health check (required by Render)
+    healthCheckPath: /health
+
+    # ── Environment Variables ──────────────────────────────────────────
+    # Set these in Render dashboard after deploying:
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false  # User must set this manually (kept secret)
+      - key: OPENAI_API_KEY
+        sync: false  # Optional — bot works in mock mode without it
+      - key: ANTHROPIC_API_KEY
+        sync: false  # Optional
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: TELEGRAM_WEBHOOK_URL
+        value: https://ielts-speaking-coach.onrender.com/webhook
+        # Replace "ielts-speaking-coach" with your actual service name
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false  # Optional — set for extra security
+      - key: STORAGE_LOCAL_PATH
+        value: /var/data/audio
+      - key: DATABASE_URL
+        sync: false  # Optional — leave blank for in-memory mode
+      - key: REDIS_URL
+        sync: false  # Optional — leave blank, bot works without it
+
+  # ── PostgreSQL Database (Optional — Free Tier Expires in 30 Days) ────
+  # Uncomment this section if you want persistent data.
+  # IMPORTANT: Free Postgres on Render DELETES after 30 days.
+  # For long-term storage, use Supabase's free tier (never expires).
+  #
+  # - type: postgres
+  #   name: ielts-postgres
+  #   plan: free
+  #   region: oregon

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Should the *)",
+      "Bash(Should I *)",
+      "Bash(I'll propose three approaches for structuring the AI evaluation methodology document:\n\nApproach 1: Modular by Assessment Dimension\n- Organize each of the 30 sections around the specific assessment component \\(Pronunciation, Fluency, etc.\\)\n- For each: purpose, inputs/outputs, methodology, decision logic, confidence calculation, failure scenarios, recovery strategy, metrics, risks, future improvements\n- Follows the exact structure requested in the prompt\n\nApproach 2: Pipeline Flow Structure\n- Organize by the actual processing flow: Audio Processing → Feature Extraction → Individual Assessments → Score Fusion → Calibration → Feedback Generation\n- Group related sections together \\(e.g., all assessment engines in one section\\)\n- Still cover all 30 required topics but in logical flow order\n\nApproach 3: Hierarchical Framework\n- Start with foundational concepts \\(AI Evaluation Philosophy, Overall Pipeline\\)\n- Then detailed components grouped by similarity \\(Speech-related, Language-related, Scoring-related, Quality-related\\)\n- End with application sections \\(Feedback, Progress Tracking, Future Improvements\\)\n\nI recommend Approach 1 \\(Modular by Assessment Dimension\\) because it directly matches the requested structure in the prompt, making it easiest to verify that all 30 sections are covered as specified. This approach ensures each requested subsection gets dedicated attention and follows the exact order requested, which will make it straightforward for reviewers to validate completeness.\n\nWould you like me to proceed with Approach 1, or would you prefer one of the other alternatives? *)",
+      "Skill(claude-api)",
+      "WebSearch"
+    ]
+  }
+}
